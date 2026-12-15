@@ -98,7 +98,7 @@ def get_mean_amp_and_phase(phasors_list: list):
     amp_error = ((np.abs(phasors)).std())/np.sqrt(len(phasors))
     mean_phasor_phase = np.angle(mean_phasor)
     rotated = phasors * np.exp(-1j * mean_phasor_phase)
-    phase_error = rotated.imag.std() / np.sqrt(len(phasors)) / mean_amp
+    phase_error = rotated.imag.std(ddof=1) / np.sqrt(len(phasors)) / mean_amp
 
     return mean_amp, amp_error, mean_phasor_phase, phase_error
 

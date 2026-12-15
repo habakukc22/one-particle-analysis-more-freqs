@@ -58,6 +58,7 @@ A excitação é modulada em uma frequência `f`, e mede-se o atraso de fase ent
 ### 3. Erro da fase calculado pelos fasores
 - **Problema:** o desvio padrão dos ângulos satura quando o sinal é só ruído (máximo de ~3,3° com 1000 repetições), o que subestimava o erro em alta frequência.
 - **Solução:** `phase_error` = desvio da componente perpendicular ao fasor médio / √n / amplitude média.
+- O desvio é o amostral (`ddof=1`), porque a fase média vem dos mesmos dados. Aumenta o erro em 2,6% com 20 repetições e 0,05% com 1000; o ajuste não muda.
 - É uma aproximação para erros pequenos. Em 1 MHz (~26°), ler como "fase indeterminada".
 
 ### 4. Gráfico em graus
